@@ -63,7 +63,7 @@ impl Default for Config {
     fn default() -> Self {
         Config {
             reads_path: String::new(),
-            out_dir: "lcpsynciso_out".into(),
+            out_dir: "isomoira_out".into(),
             threads: 0,
             batch_size: 500_000,
             max_reads: usize::MAX,
@@ -151,13 +151,13 @@ pub fn parse_args(argv: &[String]) -> Config {
 
 pub fn print_usage() {
     eprintln!(
-        "lcpsynciso predict — fused reads-to-isoforms pipeline (file read once, all in RAM)
+        "isomoira predict — fused reads-to-isoforms pipeline (file read once, all in RAM)
 
 USAGE:
-    lcpsynciso predict <reads.fq[.gz]|.fa[.gz|.bgz]> [options]
+    isomoira predict <reads.fq[.gz]|.fa[.gz|.bgz]> [options]
 
 GENERAL:
-    -o, --out DIR           output directory                             [lcpsynciso_out]
+    -o, --out DIR           output directory                             [isomoira_out]
     --threads N             worker threads (0 = all)                     [0]
     --batch N               reads per batch                              [500000]
     --max-reads N           stop after N reads                           [all]

@@ -1,15 +1,19 @@
 [package]
-name = "lcpsynciso"
+name = "isomoira"
 version = "0.1.0"
 edition = "2021"
-description = "Cluster long reads by shared LCP-syncmer seeds, then resolve isoforms within each cluster"
+rust-version = "1.80"
+description = "Reference-free reconstruction of isoforms and their transcription start sites from long reads"
+license = "MIT"
+repository = "https://github.com/mahmudsami/isomoira"
+readme = "README.md"
 
 [lib]
-name = "lcpsynciso"
+name = "isomoira"
 path = "src/lib.rs"
 
 [[bin]]
-name = "lcpsynciso"
+name = "isomoira"
 path = "src/main.rs"
 
 [dependencies]
@@ -17,8 +21,8 @@ flate2 = "1"
 rayon  = "1"
 
 # SIMD feature is per-architecture: the SIF builds x86_64 (AVX2), local dev is
-# aarch64 (NEON). Pure Rust either way -- no C toolchain, so lcpsynciso.def is
-# unaffected.
+# aarch64 (NEON). Pure Rust either way -- no C toolchain, so the container
+# build is unaffected.
 [target.'cfg(target_arch = "x86_64")'.dependencies]
 block-aligner = { version = "0.5", features = ["simd_avx2"] }
 

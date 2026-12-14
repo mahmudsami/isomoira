@@ -1,8 +1,12 @@
-# lcpsynciso
+# Isomoira
 
-Cluster long transcript reads (PacBio HiFi or ONT) by shared LCP-syncmer seeds, then
-detect the isoforms within each cluster and build a consensus sequence for each. One
-binary, pure Rust, no external tools.
+Isomoira reconstructs isoforms and their transcription start sites from long transcript
+reads (PacBio HiFi or ONT) without a reference genome. It clusters the reads by shared
+LCP-syncmer seeds, then detects the isoforms within each cluster and builds a consensus
+sequence for each. One binary, pure Rust, no external tools.
+
+Isomoira was developed under the name lcpsynciso. Builds from before version 0.1.0 install
+a binary of that name.
 
 | Command | What it does |
 |---|---|
@@ -10,13 +14,22 @@ binary, pure Rust, no external tools.
 | `cluster` | Clustering only, with the same clustering settings as `predict`. Also reads the input once and holds it in memory, 2-bit packed. |
 | `find-isoforms` | Isoforms for an existing cluster assignment. The reads file does not need to be sorted by cluster. Single-threaded. |
 
+## Install
+
+From Bioconda:
+
+```sh
+conda install -c conda-forge -c bioconda isomoira
+```
+
 ## Build
 
 Requires Rust 1.80 or newer (the minimum for the locked `rayon`) and an x86_64 or aarch64
 target; no other architecture is configured.
 
 ```sh
-cargo build --release      # -> target/release/lcpsynciso
+cargo build --release      # -> target/release/isomoira
+cargo install --locked --path .   # or install it into ~/.cargo/bin
 ```
 
 The aligner dependency, block-aligner, is built with AVX2 on x86_64 and NEON on aarch64.
@@ -26,11 +39,11 @@ It does not check the CPU at run time, so on x86_64 the binary needs an AVX2-cap
 
 ```sh
 # Everything in one run
-lcpsynciso predict reads.fastq.gz --threads 16 -o out/
+isomoira predict reads.fastq.gz --threads 16 -o out/
 
 # Or in two stages
-lcpsynciso cluster reads.fastq.gz --emit-assignments -o cluster_out/
-lcpsynciso find-isoforms --clusters cluster_out/assignments.tsv \
+isomoira cluster reads.fastq.gz --emit-assignments -o cluster_out/
+isomoira find-isoforms --clusters cluster_out/assignments.tsv \
     --reads reads.fastq.gz -o isoform_out/
 ```
 
@@ -39,7 +52,7 @@ Input is FASTA or FASTQ, plain or gzip/bgzf; compression is recognised by a `.gz
 already be oriented (for example PacBio FLNC reads).
 
 `--threads` (default 0, meaning all cores) applies to `predict` and `cluster`. Run
-`lcpsynciso <command> --help` for every option and its default. `predict` and `cluster`
+`isomoira <command> --help` for every option and its default. `predict` and `cluster`
 cluster identically by default (`--min-shared` 3, `--min-shared-frac` 0.1).
 
 ### Outputs
@@ -165,3 +178,7 @@ src/
   read_store.rs   2-bit packed read store
   seedmap.rs      map keyed by seed hashes
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).

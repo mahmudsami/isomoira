@@ -371,7 +371,7 @@ impl Default for Config {
             batch_size: 500_000,
             max_reads: usize::MAX,
             threads: 0,
-            out_dir: "lcpsynciso_cluster_out".into(),
+            out_dir: "isomoira_cluster_out".into(),
             emit_assignments: false,
         }
     }
@@ -435,11 +435,11 @@ pub fn parse_args(argv: &[String]) -> Config {
 
 pub fn print_usage() {
     eprintln!(
-        "lcpsynciso cluster — greedy clustering of reads by shared, level-weighted seeds
+        "isomoira cluster — greedy clustering of reads by shared, level-weighted seeds
 (longest read first; the file is read once and the reads are held in RAM, 2-bit packed)
 
 USAGE:
-    lcpsynciso cluster <reads.fq[.gz]|.fa[.gz]> [options]
+    isomoira cluster <reads.fq[.gz]|.fa[.gz]> [options]
 
 OPTIONS:
     --k N            k-mer length                              [15]
@@ -455,7 +455,7 @@ OPTIONS:
     --max-reads N    stop after N reads                        [all]
     --threads N      worker threads (0 = all)                  [0]
     --emit-assignments  also write read_name -> cluster TSV
-    -o, --out DIR    output directory                          [lcpsynciso_cluster_out]"
+    -o, --out DIR    output directory                          [isomoira_cluster_out]"
     );
 }
 
