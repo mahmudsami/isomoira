@@ -1,4 +1,4 @@
-//! lcpsynciso: cluster long transcript reads by shared LCP-syncmer seeds, then detect the
+//! isomoira: cluster long transcript reads by shared LCP-syncmer seeds, then detect the
 //! isoforms within each cluster.
 //!
 //! Subcommands (dispatched in `main.rs`):

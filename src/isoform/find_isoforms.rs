@@ -31,7 +31,7 @@ impl Default for Config {
         Config {
             clusters_path: String::new(),
             reads_path: String::new(),
-            out_dir: "lcpsynciso_isoform_out".into(),
+            out_dir: "isomoira_isoform_out".into(),
             only_clusters: Vec::new(),
             min_cluster_size: 1,
             max_cluster_size: usize::MAX,
@@ -89,10 +89,10 @@ pub fn parse_args(argv: &[String]) -> Config {
 
 pub fn print_usage() {
     eprintln!(
-        "lcpsynciso find-isoforms — group reads into isoforms by internal structure (in-process, no external aligner)
+        "isomoira find-isoforms — group reads into isoforms by internal structure (in-process, no external aligner)
 
 USAGE:
-    lcpsynciso find-isoforms --clusters assignments.tsv --reads reads.fa[.gz|.bgz] -o DIR [options]
+    isomoira find-isoforms --clusters assignments.tsv --reads reads.fa[.gz|.bgz] -o DIR [options]
 
 The reads need NOT be sorted or grouped — grouping is done internally in a few
 bounded-memory streaming passes over the file (no external tool required).
@@ -100,7 +100,7 @@ bounded-memory streaming passes over the file (no external tool required).
 FILES:
     --clusters FILE         TSV: read_name <tab> cluster_id (header allowed)
     --reads FILE            reads FASTA/FASTQ (plain/.gz/.bgz), in any order
-    -o, --out DIR           output directory                             [lcpsynciso_isoform_out]
+    -o, --out DIR           output directory                             [isomoira_isoform_out]
 
 CLUSTER SELECTION:
     --only-clusters a,b,c   restrict to these cluster ids

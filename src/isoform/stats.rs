@@ -220,7 +220,7 @@ static H_LEAD: [[AtomicU64; 5]; 4] = [const { [const { AtomicU64::new(0) }; 5] }
 
 pub(crate) fn open_start_dump(path: &str) {
     let mut w = BufWriter::new(File::create(path).expect("cannot create --dump-starts file"));
-    writeln!(w, "# lcpsynciso --dump-starts: group / cand / lead lines, see stats.rs").unwrap();
+    writeln!(w, "# isomoira --dump-starts: group / cand / lead lines, see stats.rs").unwrap();
     START_DUMP.set(Mutex::new(w)).ok();
 }
 
