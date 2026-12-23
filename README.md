@@ -1,4 +1,9 @@
-# Isomoira
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/isomoira-logo-dark.svg">
+    <img src="assets/isomoira-logo.svg" alt="Isomoira" width="460">
+  </picture>
+</h1>
 
 Isomoira reconstructs isoforms and their transcription start sites from long transcript
 reads (PacBio HiFi or ONT) without a reference genome. It clusters the reads by shared
